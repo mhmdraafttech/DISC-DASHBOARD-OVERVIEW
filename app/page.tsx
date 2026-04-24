@@ -39,26 +39,6 @@ export default function Home() {
   const [animatedActive, setAnimatedActive] = useState(0);
   const [animatedCancelled, setAnimatedCancelled] = useState(0);
 
-  // handle time zone state
-  const [uaeTime, setUaeTime] = useState("");
-
-  useEffect(() => {
-    const updateTime = () => {
-      // update the timezone state
-      const now = new Date().toLocaleTimeString("en-GB", {
-        timeZone: "Asia/Dubai",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-      });
-      setUaeTime(now);
-    };
-
-    updateTime();
-    const interval = setInterval(updateTime, 1000);
-    return () => clearInterval(interval);
-  }, []);
-
   // the below func it handles the first render when the project mounts
   useEffect(() => {
     getData();
@@ -314,64 +294,10 @@ export default function Home() {
           }}
         >
           {/* TIME */}
-          <div
-            style={{
-              fontSize: "32px",
-              fontWeight: "600",
-              color: "#0f172a",
-              letterSpacing: "2px",
-              padding: "10px 22px",
-              borderRadius: "16px",
-              background: "rgba(255,255,255,0.6)",
-              backdropFilter: "blur(12px)",
-              WebkitBackdropFilter: "blur(12px)",
-              boxShadow: "0 8px 30px rgba(0,0,0,0.08)",
-              fontFamily: "-apple-system, BlinkMacSystemFont, sans-serif",
-              transition: "all 0.3s ease",
-            }}
-            className="clock-apple"
-          >
-            {uaeTime}
-          </div>
 
           {/* DATE */}
-          <div
-            style={{
-              marginTop: "6px",
-              fontSize: "13px",
-              color: "#64748b",
-              fontWeight: "500",
-            }}
-          >
-            {new Date().toLocaleDateString("en-GB", {
-              timeZone: "Asia/Dubai",
-              weekday: "short",
-              day: "numeric",
-              month: "short",
-              year: "numeric",
-            })}
-          </div>
 
           {/* GREETING */}
-          <div
-            style={{
-              marginTop: "2px",
-              fontSize: "12px",
-              color: "#94a3b8",
-            }}
-          >
-            {(() => {
-              const hour = new Date().toLocaleString("en-US", {
-                hour: "numeric",
-                hour12: false,
-                timeZone: "Asia/Dubai",
-              });
-
-              if (hour < 12) return "Good Morning";
-              if (hour < 18) return "Good Afternoon";
-              return "Good Evening";
-            })()}
-          </div>
         </div>
 
         {/* RIGHT */}

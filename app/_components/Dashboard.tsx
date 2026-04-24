@@ -1,5 +1,5 @@
-import React from "react";
-
+"use client";
+import { useState } from "react";
 const Dashboard = () => {
   return <div></div>;
 };
